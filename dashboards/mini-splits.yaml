@@ -83,6 +83,34 @@ views:
               columns: 3
               rows: 1
 
+          - type: button
+            name: Dry
+            icon: mdi:water-percent
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_hvac_mode
+              target:
+                entity_id: climate.kitchen_mini_split
+              data:
+                hvac_mode: dry
+            grid_options:
+              columns: 6
+              rows: 1
+
+          - type: button
+            name: Fan Only
+            icon: mdi:fan
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_hvac_mode
+              target:
+                entity_id: climate.kitchen_mini_split
+              data:
+                hvac_mode: fan_only
+            grid_options:
+              columns: 6
+              rows: 1
+
           - type: tile
             entity: climate.kitchen_mini_split
             name: Fan Speed
@@ -167,6 +195,34 @@ views:
                 entity_id: climate.bedroom_mini_split
             grid_options:
               columns: 3
+              rows: 1
+
+          - type: button
+            name: Dry
+            icon: mdi:water-percent
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_hvac_mode
+              target:
+                entity_id: climate.bedroom_mini_split
+              data:
+                hvac_mode: dry
+            grid_options:
+              columns: 6
+              rows: 1
+
+          - type: button
+            name: Fan Only
+            icon: mdi:fan
+            tap_action:
+              action: perform-action
+              perform_action: climate.set_hvac_mode
+              target:
+                entity_id: climate.bedroom_mini_split
+              data:
+                hvac_mode: fan_only
+            grid_options:
+              columns: 6
               rows: 1
 
           - type: tile
