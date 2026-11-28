@@ -22,3 +22,39 @@
       title: Water leak detected!
       message: 'Leak detected at {{ trigger.to_state.name }}'
   mode: single
+- id: '1792281597376'
+  alias: Mini-Split Mode Conflict Prevention
+  description: >-
+    Both heads share one outdoor unit, which can't heat and cool at the same time.
+    When one head switches to heat or cool/dry, switch the other head to match,
+    but only if it is already on in a conflicting mode. A head that is off stays off.
+  triggers:
+  - trigger: state
+    entity_id:
+    - climate.kitchen_mini_split
+    - climate.bedroom_mini_split
+  conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.from_state is not none and trigger.to_state is not none
+         and trigger.from_state.state != trigger.to_state.state }}
+  - condition: template
+    value_template: '{{ target_mode != '''' }}'
+  variables:
+    other: >-
+      {{ 'climate.bedroom_mini_split' if trigger.entity_id == 'climate.kitchen_mini_split'
+         else 'climate.kitchen_mini_split' }}
+    new_mode: '{{ trigger.to_state.state }}'
+    other_mode: '{{ states(other) }}'
+    target_mode: >-
+      {% if new_mode == 'heat' and other_mode in ['cool', 'dry', 'heat_cool'] %}heat
+      {%- elif new_mode in ['cool', 'dry'] and other_mode in ['heat', 'heat_cool'] %}cool
+      {%- endif %}
+  actions:
+  - action: climate.set_hvac_mode
+    target:
+      entity_id: '{{ other }}'
+    data:
+      hvac_mode: '{{ target_mode }}'
+  mode: queued
+  max: 3
